@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Question {
     private String questionText;
     private String category;
@@ -31,5 +33,11 @@ public class Question {
 
     public void setAnswers(Answer[] answers) {
         this.answers = answers;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Question question)) return false;
+        return Objects.equals(questionText, question.questionText) && Objects.equals(category, question.category) && Objects.deepEquals(answers, question.answers);
     }
 }

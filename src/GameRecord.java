@@ -1,4 +1,6 @@
+
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class GameRecord {
     private String username;
@@ -43,5 +45,15 @@ public class GameRecord {
 
     public void setIncorrectAnswers(int incorrectAnswers) {
         this.incorrectAnswers = incorrectAnswers;
+    }
+
+    @Override
+    public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        String formattedDateTime = dateTime.format(formatter);
+        return  "username: " + this.username + " | " +
+                "dateTime: " + formattedDateTime + " | " +
+                "correctAnswers: " + correctAnswers + " | " +
+                "incorrectAnswers: " + incorrectAnswers;
     }
 }
