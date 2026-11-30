@@ -9,6 +9,8 @@ public class QuizEngine {
     private static final String REGULAR_RESULT = "Good start! You already know the basics of pet care, and with a little more practice you will be ready to give an adopted pet a wonderful home.";
     private static final String GOOD_RESULT = "Impressive job! You have strong knowledge about responsible pet ownership and what shelter animals need to thrive.";
     private static final String PERFECT_RESULT = "Outstanding! A 100% score—you are a true champion for animal welfare and responsible adoption!";
+    private String username = "";
+    private String questionsCategory = "";
 
     public QuizEngine() {
 
@@ -17,45 +19,24 @@ public class QuizEngine {
         this.gameRecords = new ArrayList<>();
     }
 
-    public void play() {
+    public void play(boolean askNewUser, boolean askNewCategory) {
 
         Scanner scanner = new Scanner(System.in);
 
-        String username = "";
-        String questionsCategory = "";
+        if (askNewUser || this.username.isEmpty()) {
+            askUsername(scanner);
+        }
+
+        if (askNewCategory || this.questionsCategory.isEmpty()) {
+            askCategory(scanner);
+        }
+
         int questionsAmount = 0;
 
-        boolean isUsernameValid = false;
-        boolean isCategoryValid = false;
         boolean isQuestionsAmountValid = false;
 
-        while (!isUsernameValid) {
-            System.out.print("What's your username? ");
-            username = scanner.nextLine();
-            if (!username.isEmpty()) {
-                isUsernameValid = true;
-            }
-        }
-
-        while (!isCategoryValid) {
-            System.out.println("Which category of animals you want to be asked about? (Dogs | Cats | Birds)");
-            String category = scanner.nextLine();
-            if (category.equalsIgnoreCase("Dogs")) {
-                questionsCategory = "Dogs";
-                isCategoryValid = true;
-            } else if (category.equalsIgnoreCase("Cats")) {
-                questionsCategory = "Cats";
-                isCategoryValid = true;
-            } else if (category.equalsIgnoreCase("Birds")) {
-                questionsCategory = "Birds";
-                isCategoryValid = true;
-            } else {
-                System.out.println("Invalid category. Try again.");
-            }
-        }
-
         while (!isQuestionsAmountValid) {
-            System.out.println("How many questions from the " + questionsCategory.substring(0, 1).toUpperCase() + questionsCategory.substring(1));
+            System.out.print("How many questions from the " + this.questionsCategory.substring(0, 1).toUpperCase() + questionsCategory.substring(1) + " category do you want? (5 - 20): ");
             try {
                 questionsAmount = Integer.parseInt(scanner.nextLine().trim());
                 if (questionsAmount >= 5 && questionsAmount <= 20 ) {
@@ -68,7 +49,7 @@ public class QuizEngine {
             }
         }
 
-        Question[] askedQuestions = this.questionBank.getRandomByCategory(questionsCategory, questionsAmount);
+        Question[] askedQuestions = this.questionBank.getRandomByCategory(this.questionsCategory, questionsAmount);
         int correctAnswers = 0;
 
         for (int i = 0; i < askedQuestions.length; i++) {
@@ -147,5 +128,58 @@ public class QuizEngine {
 
     public ArrayList<GameRecord> getGameRecords() {
         return this.gameRecords;
+    }
+
+    public boolean askYesOrNo(Scanner scanner, String question) {
+        boolean isValid = false;
+        boolean result = false;
+
+        while (!isValid) {
+            System.out.print(question + " ");
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("yes") || input.equalsIgnoreCase("y")) {
+                result = true;
+                isValid = true;
+            } else if (input.equalsIgnoreCase("no") || input.equalsIgnoreCase("n")) {
+                result = false;
+                isValid = true;
+            } else {
+                System.out.println("Invalid input. Please enter Yes or No.");
+            }
+        }
+        return result;
+    }
+
+    public void askUsername(Scanner scanner) {
+        boolean isUsernameValid = false;
+
+        while (!isUsernameValid) {
+            System.out.print("What's your username? ");
+            this.username = scanner.nextLine().trim();
+            if (!this.username.isEmpty()) {
+                isUsernameValid = true;
+            }
+        }
+    }
+
+    public void askCategory(Scanner scanner) {
+        boolean isCategoryValid = false;
+
+        while (!isCategoryValid) {
+            System.out.print("Which category of animals you want to be asked about? (Dogs | Cats | Birds)");
+            String category = scanner.nextLine().trim();
+            if (category.equalsIgnoreCase("Dogs")) {
+                questionsCategory = "Dogs";
+                isCategoryValid = true;
+            } else if (category.equalsIgnoreCase("Cats")) {
+                questionsCategory = "Cats";
+                isCategoryValid = true;
+            } else if (category.equalsIgnoreCase("Birds")) {
+                questionsCategory = "Birds";
+                isCategoryValid = true;
+            } else {
+                System.out.println("Invalid category. Try again.");
+            }
+        }
     }
 }
