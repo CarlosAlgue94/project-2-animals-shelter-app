@@ -13,24 +13,8 @@ public class Answer {
         return this.choiceLabel;
     }
 
-    public void setChoiceLabel(char choiceLabel) {
-        this.choiceLabel = choiceLabel;
-    }
-
-    public String getOptionText() {
-        return this.optionText;
-    }
-
-    public void setOptionText(String optionText) {
-        this.optionText = optionText;
-    }
-
     public boolean isCorrect() {
         return this.isCorrect;
-    }
-
-    public void setCorrect(boolean correct) {
-        isCorrect = correct;
     }
 
     @Override

@@ -15,24 +15,12 @@ public class Question {
         return this.questionText;
     }
 
-    public void setQuestionText(String questionText) {
-        this.questionText = questionText;
-    }
-
     public String getCategory() {
         return this.category;
     }
 
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
     public Answer[] getAnswers() {
         return this.answers;
-    }
-
-    public void setAnswers(Answer[] answers) {
-        this.answers = answers;
     }
 
     @Override
