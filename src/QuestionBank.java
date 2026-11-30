@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class QuestionBank {
     private Question[] questions;
 
@@ -369,15 +367,38 @@ public class QuestionBank {
         });
     }
 
-    public Question getRandomByCategory(String category) {
-        if (category.equalsIgnoreCase("Dogs")) {
-            return questions[(int) (Math.random() * 20)];
-        } else if (category.equalsIgnoreCase("Cats")) {
-            return questions[(int) (Math.random() * 30) + 20];
-        } else if (category.equalsIgnoreCase("Birds")) {
-            return questions[(int) (Math.random() * 20) + 40];
-        } else {
-            return null;
+    public Question[] getRandomByCategory(String category, int amount) {
+
+        Question[] categoryPool = new Question[20];
+        int poolIndex = 0;
+        for (int i = 0; i < this.questions.length; i++) {
+            if (this.questions[i].getCategory().equalsIgnoreCase(category)) {
+                categoryPool[poolIndex] = this.questions[i];
+                poolIndex++;
+            }
         }
+
+        Question[] selectedQuestions = new Question[amount];
+        int count = 0;
+        while (count < amount) {
+            int randomIndex = (int) (Math.random() * poolIndex);
+            Question candidate = categoryPool[randomIndex];
+
+            if (!isAlreadySelected(selectedQuestions, candidate, count)) {
+                selectedQuestions[count] = candidate;
+                count++;
+            }
+        }
+
+        return selectedQuestions;
+    }
+
+    private boolean isAlreadySelected(Question[] selected, Question candidate, int currentCount) {
+        for (int i = 0; i < currentCount; i++) {
+            if (selected[i].equals(candidate)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

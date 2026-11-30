@@ -4,7 +4,7 @@ public class Answer {
     private boolean isCorrect;
 
     public Answer(char choiceLabel, String optionText, boolean isCorrect) {
-        this.choiceLabel = choiceLabel;
+        this.choiceLabel = Character.toUpperCase(choiceLabel);
         this.optionText = optionText;
         this.isCorrect = isCorrect;
     }
