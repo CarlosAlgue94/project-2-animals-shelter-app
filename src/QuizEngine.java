@@ -166,7 +166,7 @@ public class QuizEngine {
         boolean isCategoryValid = false;
 
         while (!isCategoryValid) {
-            System.out.print("Which category of animals you want to be asked about? (Dogs | Cats | Birds)");
+            System.out.print("Which category of animals you want to be asked about? (Dogs | Cats | Birds) ");
             String category = scanner.nextLine().trim();
             if (category.equalsIgnoreCase("Dogs")) {
                 questionsCategory = "Dogs";

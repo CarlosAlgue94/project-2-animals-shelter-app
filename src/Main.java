@@ -15,7 +15,7 @@ public class Main {
         boolean playersWantsToLeave =  false;
 
         while (!playersWantsToLeave) {
-            System.out.print("What do you want to do? (Play again | Exit)");
+            System.out.print("What do you want to do? (Play again | Exit) ");
             String command = scanner.nextLine();
             if (command.equalsIgnoreCase("play again")) {
                 String newUsernameQuestion = "Do you want to use the same username? (Yes | No)";
