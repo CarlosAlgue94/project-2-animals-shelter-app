@@ -1,11 +1,15 @@
 public class QuestionBank {
-    private Question[] questions;
+    private static final int QUESTIONS_PER_CATEGORY = 20;
+    private static final int TOTAL_QUESTIONS = 60;
+
+    private final Question[] questions;
 
     public QuestionBank() {
-        this.questions = new Question[60];
+        this.questions = new Question[TOTAL_QUESTIONS];
     }
 
     public void loadQuestions() {
+        // ==================== DOGS (0 - 19): 7 A, 7 B, 6 C ====================
         this.questions[0] = new Question("What is the only part of the body where dogs have functional sweat glands to regulate their temperature?", "Dogs", new Answer[] {
                 new Answer('A', "On their tongue and snout", false),
                 new Answer('B', "On the pads of their paws", true),
@@ -68,8 +72,8 @@ public class QuestionBank {
 
         this.questions[10] = new Question("Approximately how long is a female dog's gestation period?", "Dogs", new Answer[] {
                 new Answer('A', "About 45 days", false),
-                new Answer('B', "About 63 days", true),
-                new Answer('C', "About 90 days", false)
+                new Answer('B', "About 90 days", false),
+                new Answer('C', "About 63 days", true)
         });
 
         this.questions[11] = new Question("What does a dog's yawn generally indicate when it is not sleepy and hasn't just woken up?", "Dogs", new Answer[] {
@@ -79,33 +83,33 @@ public class QuestionBank {
         });
 
         this.questions[12] = new Question("Which breed is recognized as the fastest in the world, capable of reaching speeds of around 72 km/h (45 mph)?", "Dogs", new Answer[] {
-                new Answer('A', "Greyhound", true),
-                new Answer('B', "Weimaraner", false),
+                new Answer('A', "Weimaraner", false),
+                new Answer('B', "Greyhound", true),
                 new Answer('C', "Doberman Pinscher", false)
         });
 
         this.questions[13] = new Question("What unique physical feature on every dog is equivalent to a human fingerprint?", "Dogs", new Answer[] {
                 new Answer('A', "The pattern of spots on the roof of their mouth", false),
-                new Answer('B', "The pattern of ridges and creases on their nose", true),
-                new Answer('C', "The exact shape of the folds in their ears", false)
+                new Answer('B', "The exact shape of the folds in their ears", false),
+                new Answer('C', "The pattern of ridges and creases on their nose", true)
         });
 
         this.questions[14] = new Question("Which giant breed originating in Switzerland is historically famous for rescuing people lost in the snow of the Alps?", "Dogs", new Answer[] {
-                new Answer('A', "Newfoundland", false),
-                new Answer('B', "Saint Bernard", true),
+                new Answer('A', "Saint Bernard", true),
+                new Answer('B', "Newfoundland", false),
                 new Answer('C', "Great Dane", false)
         });
 
         this.questions[15] = new Question("Why are puppies born with their eyes and ear canals completely closed?", "Dogs", new Answer[] {
                 new Answer('A', "To prevent infections from amniotic fluid during birth", false),
-                new Answer('B', "Because their nervous system is still immature and finishes developing after birth", true),
-                new Answer('C', "Because their skull does not yet have room to house the eyeballs", false)
+                new Answer('B', "Because their skull does not yet have room to house the eyeballs", false),
+                new Answer('C', "Because their nervous system is still immature and finishes developing after birth", true)
         });
 
         this.questions[16] = new Question("Which Mexican dog breed is almost completely hairless due to a dominant genetic mutation?", "Dogs", new Answer[] {
                 new Answer('A', "Chihuahua", false),
-                new Answer('B', "Xoloitzcuintli", true),
-                new Answer('C', "Rhodesian Ridgeback", false)
+                new Answer('B', "Rhodesian Ridgeback", false),
+                new Answer('C', "Xoloitzcuintli", true)
         });
 
         this.questions[17] = new Question("What function do the vibrissae (whiskers) located on a dog's muzzle and above its eyes serve?", "Dogs", new Answer[] {
@@ -116,19 +120,20 @@ public class QuestionBank {
 
         this.questions[18] = new Question("From which wild species are all modern domestic dogs directly descended?", "Dogs", new Answer[] {
                 new Answer('A', "The Eurasian golden jackal", false),
-                new Answer('B', "An extinct population of gray wolf", true),
-                new Answer('C', "The common red fox", false)
+                new Answer('B', "The common red fox", false),
+                new Answer('C', "An extinct population of gray wolf", true)
         });
 
         this.questions[19] = new Question("Why do dogs often walk in circles before lying down to sleep?", "Dogs", new Answer[] {
-                new Answer('A', "To stimulate blood circulation in their paws", false),
-                new Answer('B', "It is an inherited instinct to flatten grass and check for potential dangers", true),
+                new Answer('A', "It is an inherited instinct to flatten grass and check for potential dangers", true),
+                new Answer('B', "To stimulate blood circulation in their paws", false),
                 new Answer('C', "To align their body with the Earth's magnetic field", false)
         });
 
+        // ==================== CATS (20 - 39): 7 A, 7 B, 6 C ====================
         this.questions[20] = new Question("What taste sensation are cats unable to detect due to a genetic mutation in their taste receptors?", "Cats", new Answer[] {
-                new Answer('A', "Bitterness", false),
-                new Answer('B', "Sweetness", true),
+                new Answer('A', "Sweetness", true),
+                new Answer('B', "Bitterness", false),
                 new Answer('C', "Saltiness", false)
         });
 
@@ -163,39 +168,39 @@ public class QuestionBank {
         });
 
         this.questions[26] = new Question("What is the primary purpose of a cat's slow blink directed at a human or another cat?", "Cats", new Answer[] {
-                new Answer('A', "Clearing dust from the cornea", false),
-                new Answer('B', "Communicating trust, affection, and non-aggression", true),
+                new Answer('A', "Communicating trust, affection, and non-aggression", true),
+                new Answer('B', "Clearing dust from the cornea", false),
                 new Answer('C', "Adjusting pupil dilation to bright light", false)
         });
 
         this.questions[27] = new Question("Approximately what percentage of their lives do domestic cats spend sleeping?", "Cats", new Answer[] {
                 new Answer('A', "About 40%", false),
-                new Answer('B', "About 50%", false),
-                new Answer('C', "About 70%", true)
+                new Answer('B', "About 70%", true),
+                new Answer('C', "About 50%", false)
         });
 
         this.questions[28] = new Question("What is the name of the first cat launched into space by France in 1963?", "Cats", new Answer[] {
-                new Answer('A', "Félicette", true),
-                new Answer('B', "Belka", false),
-                new Answer('C', "Minette", false)
+                new Answer('A', "Belka", false),
+                new Answer('B', "Minette", false),
+                new Answer('C', "Félicette", true)
         });
 
         this.questions[29] = new Question("What are the backward-facing spines on a cat's tongue called that help with grooming and stripping meat from bones?", "Cats", new Answer[] {
-                new Answer('A', "Villi", false),
-                new Answer('B', "Papillae", true),
+                new Answer('A', "Papillae", true),
+                new Answer('B', "Villi", false),
                 new Answer('C', "Cilia", false)
         });
 
         this.questions[30] = new Question("Which common household flower is fatally toxic to cats, even in tiny amounts like pollen or vase water?", "Cats", new Answer[] {
                 new Answer('A', "Roses", false),
-                new Answer('B', "Orchids", false),
-                new Answer('C', "Lilies", true)
+                new Answer('B', "Lilies", true),
+                new Answer('C', "Orchids", false)
         });
 
         this.questions[31] = new Question("What is a cat's normal resting heart rate in beats per minute?", "Cats", new Answer[] {
                 new Answer('A', "60 to 90 bpm", false),
-                new Answer('B', "140 to 220 bpm", true),
-                new Answer('C', "250 to 300 bpm", false)
+                new Answer('B', "250 to 300 bpm", false),
+                new Answer('C', "140 to 220 bpm", true)
         });
 
         this.questions[32] = new Question("Why do adult domestic cats typically meow at humans, whereas they rarely meow at other adult cats?", "Cats", new Answer[] {
@@ -206,32 +211,32 @@ public class QuestionBank {
 
         this.questions[33] = new Question("Which wild feline species is the direct ancestor of the modern domestic cat?", "Cats", new Answer[] {
                 new Answer('A', "The Eurasian lynx", false),
-                new Answer('B', "The ocelot", false),
-                new Answer('C', "The African wildcat (Felis lybica)", true)
+                new Answer('B', "The African wildcat (Felis lybica)", true),
+                new Answer('C', "The ocelot", false)
         });
 
         this.questions[34] = new Question("What is the name of the reflex that allows a falling cat to twist its body and land on its feet?", "Cats", new Answer[] {
-                new Answer('A', "The righting reflex", true),
-                new Answer('B', "The Moro reflex", false),
-                new Answer('C', "The vestibulo-ocular reflex", false)
+                new Answer('A', "The Moro reflex", false),
+                new Answer('B', "The vestibulo-ocular reflex", false),
+                new Answer('C', "The righting reflex", true)
         });
 
         this.questions[35] = new Question("Which ancient civilization worshipped cats as sacred animals and associated them with the goddess Bastet?", "Cats", new Answer[] {
-                new Answer('A', "Ancient Rome", false),
-                new Answer('B', "Ancient Egypt", true),
+                new Answer('A', "Ancient Egypt", true),
+                new Answer('B', "Ancient Rome", false),
                 new Answer('C', "Mesopotamia", false)
         });
 
         this.questions[36] = new Question("What is the frequency range (in Hertz) of a domestic cat's purr, which is believed to promote tissue healing?", "Cats", new Answer[] {
                 new Answer('A', "5 to 15 Hz", false),
-                new Answer('B', "200 to 400 Hz", false),
-                new Answer('C', "25 to 150 Hz", true)
+                new Answer('B', "25 to 150 Hz", true),
+                new Answer('C', "200 to 400 Hz", false)
         });
 
         this.questions[37] = new Question("Which cat breed is known for having folded ears caused by a dominant gene affecting cartilage?", "Cats", new Answer[] {
-                new Answer('A', "Scottish Fold", true),
-                new Answer('B', "Maine Coon", false),
-                new Answer('C', "Ragdoll", false)
+                new Answer('A', "Maine Coon", false),
+                new Answer('B', "Ragdoll", false),
+                new Answer('C', "Scottish Fold", true)
         });
 
         this.questions[38] = new Question("What is the name of the third eyelid that moves diagonally across a cat's eye to protect and moisten it?", "Cats", new Answer[] {
@@ -242,10 +247,11 @@ public class QuestionBank {
 
         this.questions[39] = new Question("Which cat breed holds the Guinness World Record for being the longest domestic cat breed?", "Cats", new Answer[] {
                 new Answer('A', "Siamese", false),
-                new Answer('B', "Sphynx", false),
-                new Answer('C', "Maine Coon", true)
+                new Answer('B', "Maine Coon", true),
+                new Answer('C', "Sphynx", false)
         });
 
+        // ==================== BIRDS (40 - 59): 7 A, 7 B, 6 C ====================
         this.questions[40] = new Question("Which common fruit contains a compound called persin that is highly toxic to pet birds?", "Birds", new Answer[] {
                 new Answer('A', "Banana", false),
                 new Answer('B', "Avocado", true),
@@ -307,9 +313,9 @@ public class QuestionBank {
         });
 
         this.questions[50] = new Question("Which small crested parrot native to Australia is known for whistling tunes and having bright orange cheek patches?", "Birds", new Answer[] {
-                new Answer('A', "Sun Conure", false),
+                new Answer('A', "Cockatiel", true),
                 new Answer('B', "Eclectus Parrot", false),
-                new Answer('C', "Cockatiel", true)
+                new Answer('C', "Sun Conure", false)
         });
 
         this.questions[51] = new Question("What is the name of the muscular pouch near a bird's throat used to temporarily store and soften food before digestion?", "Birds", new Answer[] {
@@ -326,8 +332,8 @@ public class QuestionBank {
 
         this.questions[53] = new Question("Which parrot species exhibits extreme sexual dimorphism, where males are bright green and females are vibrant red and blue?", "Birds", new Answer[] {
                 new Answer('A', "Scarlet Macaw", false),
-                new Answer('B', "Blue-and-gold Macaw", false),
-                new Answer('C', "Eclectus Parrot", true)
+                new Answer('B', "Eclectus Parrot", true),
+                new Answer('C', "Blue-and-gold Macaw", false)
         });
 
         this.questions[54] = new Question("What gland located near the base of a bird's tail produces oil used during preening to waterproof feathers?", "Birds", new Answer[] {
@@ -343,21 +349,21 @@ public class QuestionBank {
         });
 
         this.questions[56] = new Question("Which small songbird, originally native to the Macaronesian islands, has been bred in captivity for centuries for its singing ability?", "Birds", new Answer[] {
-                new Answer('A', "Zebra Finch", false),
+                new Answer('A', "Domestic Canary", true),
                 new Answer('B', "Java Sparrow", false),
-                new Answer('C', "Domestic Canary", true)
+                new Answer('C', "Zebra Finch", false)
         });
 
         this.questions[57] = new Question("What behavior in pet parrots involves rapid pupil dilation and contraction to express excitement, curiosity, or aggression?", "Birds", new Answer[] {
-                new Answer('A', "Eye pinning", true),
-                new Answer('B', "Head bobbing", false),
+                new Answer('A', "Head bobbing", false),
+                new Answer('B', "Eye pinning", true),
                 new Answer('C', "Beak clicking", false)
         });
 
         this.questions[58] = new Question("Why is an all-seed diet considered unhealthy as the sole nutrition for most pet parrots?", "Birds", new Answer[] {
                 new Answer('A', "Seeds contain natural toxins that accumulate in the liver over time", false),
-                new Answer('B', "It is excessively high in fat and deficient in essential vitamins like Vitamin A and calcium", true),
-                new Answer('C', "Parrots lack the digestive enzymes needed to break down seed hulls", false)
+                new Answer('B', "Parrots lack the digestive enzymes needed to break down seed hulls", false),
+                new Answer('C', "It is excessively high in fat and deficient in essential vitamins like Vitamin A and calcium", true)
         });
 
         this.questions[59] = new Question("Which small, stocky African parrot species is famous for forming strong, affectionate pair bonds?", "Birds", new Answer[] {
@@ -368,19 +374,25 @@ public class QuestionBank {
     }
 
     public Question[] getRandomByCategory(String category, int amount) {
-
-        Question[] categoryPool = new Question[20];
+        Question[] categoryPool = new Question[QUESTIONS_PER_CATEGORY];
         int poolIndex = 0;
+
         for (int i = 0; i < this.questions.length; i++) {
-            if (this.questions[i].getCategory().equalsIgnoreCase(category)) {
+            if (this.questions[i] != null && this.questions[i].getCategory().equalsIgnoreCase(category)) {
                 categoryPool[poolIndex] = this.questions[i];
                 poolIndex++;
             }
         }
 
-        Question[] selectedQuestions = new Question[amount];
+        if (poolIndex == 0 || amount <= 0) {
+            return new Question[0];
+        }
+
+        int safeAmount = Math.min(amount, poolIndex);
+        Question[] selectedQuestions = new Question[safeAmount];
         int count = 0;
-        while (count < amount) {
+
+        while (count < safeAmount) {
             int randomIndex = (int) (Math.random() * poolIndex);
             Question candidate = categoryPool[randomIndex];
 
