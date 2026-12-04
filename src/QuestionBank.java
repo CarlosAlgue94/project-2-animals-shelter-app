@@ -9,7 +9,7 @@ public class QuestionBank {
     }
 
     public void loadQuestions() {
-        // ==================== DOGS (0 - 19): 7 A, 7 B, 6 C ====================
+
         this.questions[0] = new Question("What is the only part of the body where dogs have functional sweat glands to regulate their temperature?", "Dogs", new Answer[] {
                 new Answer('A', "On their tongue and snout", false),
                 new Answer('B', "On the pads of their paws", true),
@@ -130,7 +130,6 @@ public class QuestionBank {
                 new Answer('C', "To align their body with the Earth's magnetic field", false)
         });
 
-        // ==================== CATS (20 - 39): 7 A, 7 B, 6 C ====================
         this.questions[20] = new Question("What taste sensation are cats unable to detect due to a genetic mutation in their taste receptors?", "Cats", new Answer[] {
                 new Answer('A', "Sweetness", true),
                 new Answer('B', "Bitterness", false),
@@ -251,7 +250,6 @@ public class QuestionBank {
                 new Answer('C', "Sphynx", false)
         });
 
-        // ==================== BIRDS (40 - 59): 7 A, 7 B, 6 C ====================
         this.questions[40] = new Question("Which common fruit contains a compound called persin that is highly toxic to pet birds?", "Birds", new Answer[] {
                 new Answer('A', "Banana", false),
                 new Answer('B', "Avocado", true),
